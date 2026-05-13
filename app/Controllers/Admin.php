@@ -30,12 +30,76 @@ class Admin extends BaseController
         $employes_total = count($this->employeModel->getActifs());
         $departements_total = count($this->departementModel->getDepartements());
         $conges_en_attente = count($this->congeModel->getCongesEnAttente());
+        $approuvees_ce_mois = count($this->congeModel->where('statut', 'approuvee')->like('created_at', date('Y-m'))->findAll());
+
+        $recent_conges = array_slice($this->congeModel->getAllConges(), 0, 5);
+        foreach ($recent_conges as &$conge) {
+            $employe = $this->employeModel->getEmploye($conge['employe_id']);
+            $type = $this->typeCongeModel->getType($conge['type_conge_id']);
+            $conge['employe_nom'] = trim(($employe['prenom'] ?? '') . ' ' . ($employe['nom'] ?? ''));
+            $conge['employe_initiales'] = strtoupper(substr($employe['prenom'] ?? '', 0, 1) . substr($employe['nom'] ?? '', 0, 1));
+            $conge['departement_nom'] = $this->getDepartementNom($employe['departement_id'] ?? null);
+            $conge['type_libelle'] = $type['libelle'] ?? 'Congé';
+        }
+
+        $absents_today = [];
+        $today = date('Y-m-d');
+        foreach ($this->congeModel->where('statut', 'approuvee')->orderBy('date_debut', 'DESC')->findAll() as $conge) {
+            if ($conge['date_debut'] <= $today && $conge['date_fin'] >= $today) {
+                $employe = $this->employeModel->getEmploye($conge['employe_id']);
+                $type = $this->typeCongeModel->getType($conge['type_conge_id']);
+
+                $absents_today[] = [
+                    'nom' => trim(($employe['prenom'] ?? '') . ' ' . ($employe['nom'] ?? '')),
+                    'initiales' => strtoupper(substr($employe['prenom'] ?? '', 0, 1) . substr($employe['nom'] ?? '', 0, 1)),
+                    'type_libelle' => $type['libelle'] ?? 'Congé',
+                    'retour' => date('d/m/Y', strtotime($conge['date_fin'] . ' +1 day')),
+                ];
+            }
+        }
+        $absents_today = array_slice($absents_today, 0, 3);
+
+        $soldes_critiques = [];
+        $annee = date('Y');
+        foreach ($this->employeModel->getActifs() as $employe) {
+            $soldes = $this->soldeModel->getSoldesEmploye($employe['id'], $annee);
+            $restants_min = null;
+
+            foreach ($soldes as $solde) {
+                $restants = (int) $solde['jours_attribues'] - (int) $solde['jours_pris'];
+                if ($restants_min === null || $restants < $restants_min) {
+                    $restants_min = $restants;
+                }
+            }
+
+            if ($restants_min !== null && $restants_min < 2) {
+                $soldes_critiques[] = [
+                    'id' => $employe['id'],
+                    'nom' => trim(($employe['prenom'] ?? '') . ' ' . ($employe['nom'] ?? '')),
+                ];
+            }
+        }
 
         return view('admin/dashboard', [
             'employes_total' => $employes_total,
             'departements_total' => $departements_total,
             'conges_en_attente' => $conges_en_attente,
+            'approuvees_ce_mois' => $approuvees_ce_mois,
+            'recent_conges' => $recent_conges,
+            'absents_today' => $absents_today,
+            'soldes_critiques' => $soldes_critiques,
         ]);
+    }
+
+    private function getDepartementNom($id): string
+    {
+        if (!$id) {
+            return 'N/A';
+        }
+
+        $departement = $this->departementModel->getDepartement($id);
+
+        return $departement['nom'] ?? 'N/A';
     }
 
     // Employee management

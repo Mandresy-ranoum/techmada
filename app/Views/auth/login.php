@@ -1,165 +1,95 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion - Système RH</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background:
-                radial-gradient(circle at 12% 20%, rgba(14, 165, 233, 0.26) 0%, transparent 32%),
-                radial-gradient(circle at 90% 88%, rgba(34, 197, 94, 0.22) 0%, transparent 34%),
-                linear-gradient(135deg, #0f172a 0%, #112240 60%, #1f3b68 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Nunito', sans-serif;
-            padding: 1rem;
-        }
-        .login-container {
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 1.2rem;
-            box-shadow: 0 24px 55px rgba(2, 12, 27, 0.4);
-            padding: 2rem;
-            width: 100%;
-            max-width: 460px;
-            backdrop-filter: blur(10px);
-        }
-        .login-container h2 {
-            text-align: center;
-            margin-bottom: 0.2rem;
-            color: #0f2345;
-            font-weight: 800;
-        }
-
-        .sub-title {
-            text-align: center;
-            color: #60708f;
-            margin-bottom: 1.4rem;
-            font-weight: 700;
-        }
-
-        .form-control {
-            border-radius: 0.8rem;
-            border: 1px solid #cdd8ea;
-            padding: 0.72rem 0.95rem;
-            background: #fbfdff;
-        }
-        .form-control:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.14);
-        }
-
-        .btn-login {
-            background: linear-gradient(120deg, #0b5ed7 0%, #0f4fb4 100%);
-            border: none;
-            width: 100%;
-            padding: 0.72rem;
-            border-radius: 0.8rem;
-            color: white;
-            font-weight: 800;
-            margin-top: 10px;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-        .btn-login:hover {
-            transform: translateY(-1px);
-            background: linear-gradient(120deg, #094cb0 0%, #083f8f 100%);
-        }
-        .alert {
-            border-radius: 0.75rem;
-            margin-bottom: 20px;
-        }
-        .form-label {
-            color: #223a64;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-
-        .test-accounts {
-            background: #f4f8ff;
-            border: 1px solid #dbe7ff;
-            border-radius: 0.8rem;
-            padding: 0.9rem;
-            color: #42597d;
-            font-size: 0.9rem;
-        }
-
-        .auth-wrapper {
-            width: 100%;
-            max-width: 960px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.9rem;
-        }
-
-        .top-brand {
-            color: #e6efff;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-        }
-
-        .app-footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.25);
-            width: 100%;
-        }
-
-        .app-footer .text-muted {
-            color: #d6e4ff !important;
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>TechMada RH — Connexion</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#1c2b1e;--forest:#2d5a3d;--forest2:#3d7a52;--leaf:#5fa876;--mint:#d4ede0;--cream:#f8f6f1;--white:#ffffff;--border:#dde8e1;--muted:#7a8f80;--danger:#c0392b;--danger-bg:#fdf0ee;--danger-br:#f0b8b2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--ink)}
+.geo-bg{position:relative;overflow:hidden}
+.geo-bg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.03) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.03) 40px);pointer-events:none;z-index:0}
+.geo-bg>*{position:relative;z-index:1}
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--ink)}
+.auth-split{display:grid;grid-template-columns:1fr 420px;max-width:900px;width:100%;border-radius:16px;overflow:hidden;background:var(--white)}
+.auth-left{background:var(--forest);padding:3rem;display:flex;flex-direction:column;justify-content:space-between}
+.auth-left-brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);letter-spacing:-.5px;margin:0}
+.auth-left-brand span{display:block;font-size:.85rem;font-weight:300;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.5);margin-top:4px;letter-spacing:0}
+.auth-left-text{color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.7}
+.auth-left-text strong{color:var(--white);display:block;font-size:1.25rem;font-family:'Playfair Display',serif;margin-bottom:.5rem}
+.auth-right{padding:2.5rem}
+.auth-title{font-size:1.3rem;font-weight:700;margin:0 0 .25rem}
+.auth-sub{font-size:.85rem;color:var(--muted);margin:0 0 1.75rem}
+.f-label{font-size:.8rem;font-weight:500;color:var(--ink);margin-bottom:5px;display:block}
+.f-input{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.875rem;font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink)}
+.f-input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(45,90,61,.1);outline:none}
+.f-group{margin-bottom:1rem}
+.btn-primary{background:var(--forest);color:var(--white);border:none;border-radius:8px;padding:11px 20px;font-weight:500;font-size:.9rem;cursor:pointer;transition:background .15s;font-family:'DM Sans',sans-serif;width:100%}
+.btn-primary:hover{background:var(--forest2)}
+.flash{padding:11px 14px;border-radius:8px;font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:9px;margin-bottom:1.25rem;border:1px solid transparent}
+.flash-error{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-br)}
+.auth-roles{display:flex;flex-direction:column;gap:8px;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1)}
+.role-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.role-pill i{color:var(--leaf);font-size:1.1rem}
+.role-pill-name{font-size:.8rem;font-weight:500;color:var(--white)}
+.role-pill-cred{font-size:.72rem;color:rgba(255,255,255,.4);font-family:'DM Mono',monospace}
+.test-note{margin-top:1rem;font-size:.8rem;color:var(--muted)}
+.footer-app{padding:.75rem 1.75rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted);background:var(--white);display:flex;align-items:center;gap:6px}
+.footer-app span{color:var(--forest);font-weight:500}
+@media(max-width:767.98px){.auth-split{grid-template-columns:1fr}.auth-left{display:none}.auth-right{padding:1.5rem}}
+</style>
 </head>
-<body>
-    <div class="auth-wrapper">
-        <div class="top-brand">
-            <i class="fa-solid fa-building-user me-2"></i>Système RH - Enterprise TechMada
-        </div>
-
-        <div class="login-container">
-            <h2><i class="fa-solid fa-right-to-bracket me-2"></i>Connexion</h2>
-            <div class="sub-title">Accès sécurisé à la plateforme RH</div>
-
-            <?php if (session()->has('error')): ?>
-                <div class="alert alert-danger">
-                    <?= session()->getFlashdata('error') ?>
-                </div>
-            <?php endif; ?>
-
-            <form action="<?= base_url('login') ?>" method="post">
-                <?= csrf_field() ?>
-                
-                <div class="mb-3">
-                    <label class="form-label"><i class="fa-solid fa-envelope me-2"></i>Email</label>
-                    <input type="email" name="email" class="form-control" required placeholder="Votre email">
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label"><i class="fa-solid fa-lock me-2"></i>Mot de passe</label>
-                    <input type="password" name="password" class="form-control" required placeholder="Votre mot de passe">
-                </div>
-
-                <button type="submit" class="btn btn-login"><i class="fa-solid fa-right-to-bracket me-2"></i>Connexion</button>
-            </form>
-
-            <hr class="my-4">
-            <p class="test-accounts mb-0 text-center">
-                <strong><i class="fa-solid fa-key me-2"></i>Comptes de test :</strong><br>
-                Admin: admin@techmada.fr / admin123<br>
-                RH: marie.dupont@techmada.fr / rh123<br>
-                Employé: jean.martin@techmada.fr / emp123
-            </p>
-        </div>
-
-        <?= $this->include('layouts/footer') ?>
+<body class="auth-page geo-bg">
+<div class="auth-split">
+  <div class="auth-left">
+    <div>
+      <p class="auth-left-brand">TechMada RH<span>Gestion des congés</span></p>
+      <p class="auth-left-text" style="margin-top:2rem">
+        <strong>Bienvenue sur votre espace RH.</strong>
+        Gérez vos demandes de congés, consultez votre solde et suivez l'état de vos demandes en temps réel.
+      </p>
     </div>
+    <div class="auth-roles">
+      <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.25);margin-bottom:4px">Comptes de démonstration</div>
+      <div class="role-pill"><i class="bi bi-shield-check"></i><div><div class="role-pill-name">Administrateur</div><div class="role-pill-cred">admin@techmada.fr · admin123</div></div></div>
+      <div class="role-pill"><i class="bi bi-person-check"></i><div><div class="role-pill-name">Responsable RH</div><div class="role-pill-cred">marie.dupont@techmada.fr · rh123</div></div></div>
+      <div class="role-pill"><i class="bi bi-person"></i><div><div class="role-pill-name">Employé</div><div class="role-pill-cred">jean.martin@techmada.fr · emp123</div></div></div>
+    </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <div class="auth-right">
+    <p class="auth-title">Connexion</p>
+    <p class="auth-sub">Entrez vos identifiants pour accéder à votre espace.</p>
+
+    <?php if (session()->has('error')): ?>
+      <div class="flash flash-error"><i class="bi bi-exclamation-circle-fill"></i><?= session()->getFlashdata('error') ?></div>
+    <?php endif; ?>
+
+    <form action="<?= base_url('login') ?>" method="post">
+      <?= csrf_field() ?>
+      <div class="f-group">
+        <label class="f-label">Adresse email</label>
+        <input type="email" name="email" class="f-input" placeholder="vous@techmada.fr" required>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Mot de passe</label>
+        <input type="password" name="password" class="f-input" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary" style="margin-top:.5rem">Se connecter <i class="bi bi-arrow-right-short"></i></button>
+    </form>
+
+    <div class="test-note">Utilisez les comptes de démonstration affichés à gauche.</div>
+  </div>
+</div>
+
+<footer class="footer-app" style="position:fixed;left:0;right:0;bottom:0">
+    <i class="bi bi-c-circle"></i> 2025 <span>TechMada RH</span> — Projet CodeIgniter 4
+</footer>
 </body>
 </html>

@@ -30,6 +30,17 @@ class Employe extends BaseController
         $soldes = $this->soldeModel->getSoldesEmploye($employe_id, $annee);
         $conges_recents = $this->congeModel->getCongesEmploye($employe_id);
 
+        foreach ($soldes as &$solde) {
+            $type = $this->typeCongeModel->getType($solde['type_conge_id']);
+            $solde['libelle'] = $type['libelle'] ?? 'Type inconnu';
+            $solde['jours_restants'] = $solde['jours_attribues'] - $solde['jours_pris'];
+        }
+
+        foreach ($conges_recents as &$conge) {
+            $type = $this->typeCongeModel->getType($conge['type_conge_id']);
+            $conge['type_libelle'] = $type['libelle'] ?? 'Type inconnu';
+        }
+
         return view('employe/dashboard', [
             'soldes' => $soldes,
             'conges_recents' => array_slice($conges_recents, 0, 5),

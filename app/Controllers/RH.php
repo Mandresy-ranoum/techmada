@@ -6,6 +6,7 @@ use App\Models\CongeModel;
 use App\Models\SoldeModel;
 use App\Models\EmployeModel;
 use App\Models\TypeCongeModel;
+use App\Models\DepartementModel;
 
 class RH extends BaseController
 {
@@ -13,6 +14,7 @@ class RH extends BaseController
     protected SoldeModel $soldeModel;
     protected EmployeModel $employeModel;
     protected TypeCongeModel $typeCongeModel;
+    protected DepartementModel $departementModel;
 
     public function __construct()
     {
@@ -20,17 +22,55 @@ class RH extends BaseController
         $this->soldeModel = new SoldeModel();
         $this->employeModel = new EmployeModel();
         $this->typeCongeModel = new TypeCongeModel();
+        $this->departementModel = new DepartementModel();
     }
 
     public function dashboard()
     {
         $conges_en_attente = count($this->congeModel->getCongesEnAttente());
         $employes_total = count($this->employeModel->getActifs());
+        $totalConge = count($this->congeModel->findAll());
+        $approuvees = count($this->congeModel->where('statut', 'approuvee')->findAll());
+        $refusees = count($this->congeModel->where('statut', 'refusee')->findAll());
+        $conges = array_slice($this->congeModel->getAllConges(), 0, 8);
+
+        foreach ($conges as &$conge) {
+            $employe = $this->employeModel->getEmploye($conge['employe_id']);
+            $type = $this->typeCongeModel->getType($conge['type_conge_id']);
+            $annee = date('Y', strtotime($conge['date_debut']));
+            $solde = $this->soldeModel->getSoldeEmploye($conge['employe_id'], $conge['type_conge_id'], $annee);
+            $departement = $this->getDepartementNom($employe['departement_id'] ?? null);
+
+            $conge['employe_nom'] = trim(($employe['prenom'] ?? '') . ' ' . ($employe['nom'] ?? ''));
+            $conge['employe_initiales'] = strtoupper(substr($employe['prenom'] ?? '', 0, 1) . substr($employe['nom'] ?? '', 0, 1));
+            $conge['type_libelle'] = $type['libelle'] ?? 'Congé';
+            $conge['departement_nom'] = $departement;
+            $conge['solde_dispo'] = $solde ? (int) ($solde['jours_attribues'] - $solde['jours_pris']) : null;
+        }
 
         return view('rh/dashboard', [
             'conges_en_attente' => $conges_en_attente,
             'employes_total' => $employes_total,
+            'totalConge' => $totalConge,
+            'approuvees' => $approuvees,
+            'refusees' => $refusees,
+            'conges' => $conges,
         ]);
+    }
+
+    private function getDepartementNom($id): string
+    {
+        if (!$id) {
+            return 'N/A';
+        }
+
+        $departement = $this->departementModel->getDepartement($id);
+
+        if (is_array($departement) && isset($departement['nom'])) {
+            return $departement['nom'];
+        }
+
+        return 'N/A';
     }
 
     public function gererConges()

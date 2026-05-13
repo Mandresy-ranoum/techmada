@@ -287,3 +287,93 @@ in SYSTEMPATH/Database/BaseConnection.php on line 606.
 11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
 12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
 13 SYSTEMPATH/rewrite.php(44): require_once('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/public/index.php')
+CRITICAL - 2026-05-13 08:43:38 --> ErrorException: Undefined variable $approuvees_ce_mois
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard.php on line 28.
+ 1 APPPATH/Views/admin/dashboard.php(28): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(240): include('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/app/Views/admin/dashboard.php')
+ 3 SYSTEMPATH/View/View.php(243): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():237}()
+ 4 SYSTEMPATH/Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/Admin.php(82): view()
+ 6 SYSTEMPATH/CodeIgniter.php(951): App\Controllers\Admin->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/public/index.php')
+CRITICAL - 2026-05-13 08:43:56 --> ErrorException: Undefined variable $approuvees_ce_mois
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard.php on line 28.
+ 1 APPPATH/Views/admin/dashboard.php(28): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(240): include('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/app/Views/admin/dashboard.php')
+ 3 SYSTEMPATH/View/View.php(243): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():237}()
+ 4 SYSTEMPATH/Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/Admin.php(82): view()
+ 6 SYSTEMPATH/CodeIgniter.php(951): App\Controllers\Admin->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/public/index.php')
+CRITICAL - 2026-05-13 08:44:59 --> ErrorException: Undefined variable $approuvees_ce_mois
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard.php on line 28.
+ 1 APPPATH/Views/admin/dashboard.php(28): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(240): include('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/app/Views/admin/dashboard.php')
+ 3 SYSTEMPATH/View/View.php(243): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():237}()
+ 4 SYSTEMPATH/Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/Admin.php(83): view()
+ 6 SYSTEMPATH/CodeIgniter.php(951): App\Controllers\Admin->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/public/index.php')
+CRITICAL - 2026-05-13 08:45:40 --> ErrorException: Undefined variable $approuvees_ce_mois
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard.php on line 28.
+ 1 APPPATH/Views/admin/dashboard.php(28): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(240): include('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/app/Views/admin/dashboard.php')
+ 3 SYSTEMPATH/View/View.php(243): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():237}()
+ 4 SYSTEMPATH/Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/Admin.php(83): view()
+ 6 SYSTEMPATH/CodeIgniter.php(951): App\Controllers\Admin->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/public/index.php')
+CRITICAL - 2026-05-13 08:46:22 --> ErrorException: Undefined variable $approuvees_ce_mois
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard.php on line 28.
+ 1 APPPATH/Views/admin/dashboard.php(28): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(240): include('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/app/Views/admin/dashboard.php')
+ 3 SYSTEMPATH/View/View.php(243): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():237}()
+ 4 SYSTEMPATH/Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/Admin.php(83): view()
+ 6 SYSTEMPATH/CodeIgniter.php(951): App\Controllers\Admin->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/public/index.php')
+CRITICAL - 2026-05-13 08:50:24 --> ErrorException: Undefined variable $approuvees_ce_mois
+[Method: GET, Route: admin/dashboard]
+in APPPATH/Views/admin/dashboard.php on line 28.
+ 1 APPPATH/Views/admin/dashboard.php(28): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/View/View.php(240): include('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/app/Views/admin/dashboard.php')
+ 3 SYSTEMPATH/View/View.php(243): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():237}()
+ 4 SYSTEMPATH/Common.php(1250): CodeIgniter\View\View->render()
+ 5 APPPATH/Controllers/Admin.php(83): view()
+ 6 SYSTEMPATH/CodeIgniter.php(951): App\Controllers\Admin->dashboard()
+ 7 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+12 SYSTEMPATH/rewrite.php(44): require_once('/home/mandresy/Documents/S4/Systeme d\'Informations/projet1305/public/index.php')
