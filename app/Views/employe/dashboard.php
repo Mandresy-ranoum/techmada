@@ -7,14 +7,14 @@
 <div class="row mt-4">
     <div class="col-md-4">
         <div class="dashboard-card">
-            <div>📅</div>
+            <div class="icon"><i class="fa-solid fa-calendar-days"></i></div>
             <div class="number"><?= count($soldes) ?></div>
             <h4>Types de congé</h4>
         </div>
     </div>
     <div class="col-md-4">
         <div class="dashboard-card">
-            <div>📋</div>
+            <div class="icon"><i class="fa-solid fa-clipboard-list"></i></div>
             <div class="number"><?= count($conges_recents) ?></div>
             <h4>Demandes récentes</h4>
         </div>
