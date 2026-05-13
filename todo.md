@@ -1,237 +1,226 @@
 # TODO — Enterprise TechMada | Système RH interne (CI4)
 
-## 📌 Objectif du projet
-Développer une application RH interne permettant :
-- aux employés de demander des congés,
-- aux responsables RH d’approuver/refuser,
-- à l’administrateur de gérer le système,
-- avec calcul automatique du solde de congés.
-
-Stack :
-- CodeIgniter 4
-- MySQL
-- Bootstrap/Tailwind (au choix)
-- Auth session native CI4
-- Architecture MVC propre
-
-Durée cible : 4h en binôme
+## Binômes
+- ETU004342 : Mandresy
+- ETU004081 : Mendrika
 
 ---
 
-# ✅ PHASE 1 — Initialisation projet
+#  PHASE 1 — Initialisation projet
 
 ## Setup environnement
-- [ ] Installer CodeIgniter 4
-- [ ] Configurer `.env`
-- [ ] Configurer connexion MySQL
-- [ ] Créer base de données
-- [ ] Vérifier `php spark serve`
+- [x] Installer CodeIgniter 4 → Mandresy
+- [x] Configurer `.env` → Mandresy
+- [x] Configurer connexion MySQL → Mandresy
+- [x] Créer base de données → Mandresy
+- [x] Vérifier `php spark serve` → Mendrika
 
 ## Structure projet
-- [ ] Créer layout principal
-- [ ] Créer dossier :
-  - [ ] `app/Views/employe`
-  - [ ] `app/Views/rh`
-  - [ ] `app/Views/admin`
-- [ ] Configurer routes
-- [ ] Configurer filtres Auth
+- [x] Créer layout principal → Mendrika
+- [x] Créer dossier :
+  - [x] `app/Views/employe` → Mendrika
+  - [x] `app/Views/rh` → Mendrika
+  - [x] `app/Views/admin` → Mendrika
+- [x] Configurer routes → Mandresy
+- [x] Configurer filtres Auth → Mandresy
 
 ---
 
-# ✅ PHASE 2 — Base de données
+#  PHASE 2 — Base de données
 
 ## Migrations
 
 ### Table `departements`
-- [ ] id
-- [ ] nom
-- [ ] description
+- [x] id → Mandresy
+- [x] nom → Mandresy
+- [x] description → Mandresy
 
 ### Table `types_conge`
-- [ ] id
-- [ ] libelle
-- [ ] jours_annuels
-- [ ] deductible
+- [x] id → Mandresy
+- [x] libelle → Mandresy
+- [x] jours_annuels → Mandresy
+- [x] deductible → Mandresy
 
 ### Table `employes`
-- [ ] id
-- [ ] nom
-- [ ] prenom
-- [ ] email UNIQUE
-- [ ] password
-- [ ] role (`employe`, `rh`, `admin`)
-- [ ] departement_id FK
-- [ ] date_embauche
-- [ ] actif
+- [x] id → Mendrika
+- [x] nom → Mendrika
+- [x] prenom → Mendrika
+- [x] email UNIQUE → Mendrika
+- [x] password → Mendrika
+- [x] role (`employe`, `rh`, `admin`) → Mendrika
+- [x] departement_id FK → Mendrika
+- [x] date_embauche → Mendrika
+- [x] actif → Mendrika
 
 ### Table `soldes`
-- [ ] id
-- [ ] employe_id FK
-- [ ] type_conge_id FK
-- [ ] annee
-- [ ] jours_attribues
-- [ ] jours_pris
+- [x] id → Mandresy
+- [x] employe_id FK → Mandresy
+- [x] type_conge_id FK → Mandresy
+- [x] annee → Mandresy
+- [x] jours_attribues → Mandresy
+- [x] jours_pris → Mandresy
 
 ### Table `conges`
-- [ ] id
-- [ ] employe_id FK
-- [ ] type_conge_id FK
-- [ ] date_debut
-- [ ] date_fin
-- [ ] nb_jours
-- [ ] motif
-- [ ] statut
-- [ ] commentaire_rh
-- [ ] created_at
-- [ ] traite_par FK employes
+- [x] id → Mendrika
+- [x] employe_id FK → Mendrika
+- [x] type_conge_id FK → Mendrika
+- [x] date_debut → Mendrika
+- [x] date_fin → Mendrika
+- [x] nb_jours → Mendrika
+- [x] motif → Mendrika
+- [x] statut → Mendrika
+- [x] commentaire_rh → Mendrika
+- [x] created_at → Mendrika
+- [x] traite_par FK employes → Mendrika
 
 ---
 
-# ✅ PHASE 3 — Seeders
+#  PHASE 3 — Seeders
 
 ## Seed admin
-- [ ] Créer compte admin
+- [x] Créer compte admin → Mandresy
 
 ## Seed RH
-- [ ] Créer 1 ou 2 responsables RH
+- [x] Créer 1 ou 2 responsables RH → Mandresy
 
 ## Seed employés
-- [ ] Créer plusieurs employés test
+- [x] Créer plusieurs employés test → Mendrika
 
 ## Seed types congés
-- [ ] Congé annuel
-- [ ] Maladie
-- [ ] Permission
+- [x] Congé annuel → Mandresy
+- [x] Maladie → Mandresy
+- [x] Permission → Mandresy
 
 ## Seed soldes
-- [ ] Initialiser soldes employés
+- [x] Initialiser soldes employés → Mendrika
 
 ---
 
-# ✅ PHASE 4 — Authentification
+#  PHASE 4 — Authentification
 
 ## Login
-- [ ] Formulaire login
-- [ ] Vérification email/password
-- [ ] password_hash obligatoire
-- [ ] Session utilisateur
+- [x] Formulaire login → Mendrika
+- [x] Vérification email/password → Mandresy
+- [x] password_hash obligatoire → Mandresy
+- [x] Session utilisateur → Mandresy
 
 ## Logout
-- [ ] Déconnexion
+- [x] Déconnexion → Mendrika
 
 ## Protection routes
-- [ ] Filtre employé
-- [ ] Filtre RH
-- [ ] Filtre admin
+- [x] Filtre employé → Mandresy
+- [x] Filtre RH → Mandresy
+- [x] Filtre admin → Mandresy
 
 ## Vérifications sécurité
-- [ ] CSRF activé
-- [ ] Validation formulaires
-- [ ] Protection accès direct URL
+- [x] CSRF activé → Mandresy
+- [x] Validation formulaires → Mendrika
+- [x] Protection accès direct URL → Mandresy
 
 ---
 
-# ✅ PHASE 5 — Espace Employé
+#  PHASE 5 — Espace Employé
 
 ## Dashboard employé
-- [ ] Afficher infos utilisateur
-- [ ] Afficher solde restant
+- [x] Afficher infos utilisateur → Mendrika
+- [x] Afficher solde restant → Mandresy
 
 ## Demande de congé
-- [ ] Formulaire demande
-- [ ] Sélection type congé
-- [ ] Date début
-- [ ] Date fin
-- [ ] Motif
+- [x] Formulaire demande → Mendrika
+- [x] Sélection type congé → Mendrika
+- [x] Date début → Mendrika
+- [x] Date fin → Mendrika
+- [x] Motif → Mendrika
 
 ## Calcul jours
-- [ ] Calcul automatique nb jours
-- [ ] Exclure weekends (bonus)
-- [ ] Vérifier chevauchement dates
+- [x] Calcul automatique nb jours → Mandresy
+- [x] Exclure weekends (bonus) → Mandresy
+- [x] Vérifier chevauchement dates → Mandresy
 
 ## Validation métier
-- [ ] Vérifier solde suffisant
-- [ ] Empêcher date début > date fin
+- [x] Vérifier solde suffisant → Mandresy
+- [x] Empêcher date début > date fin → Mandresy
 
 ## Mes demandes
-- [ ] Liste des demandes
-- [ ] Voir statut :
-  - [ ] en_attente
-  - [ ] approuvee
-  - [ ] refusee
-  - [ ] annulee
+- [x] Liste des demandes → Mendrika
+- [x] Voir statut :
+  - [x] en_attente → Mendrika
+  - [x] approuvee → Mendrika
+  - [x] refusee → Mendrika
+  - [x] annulee → Mendrika
 
 ## Annulation
-- [ ] Annuler demande en attente
+- [x] Annuler demande en attente → Mendrika
 
 ## Profil
-- [ ] Modifier nom
-- [ ] Modifier mot de passe
+- [x] Modifier nom → Mendrika
+- [x] Modifier mot de passe → Mendrika
 
 ---
 
-# ✅ PHASE 6 — Espace RH
+#  PHASE 6 — Espace RH
 
 ## Dashboard RH
-- [ ] Statistiques simples
-- [ ] Nombre demandes attente
+- [x] Statistiques simples → Mandresy
+- [x] Nombre demandes attente → Mandresy
 
 ## Gestion demandes
-- [ ] Voir demandes en attente
-- [ ] Filtrer par :
-  - [ ] statut
-  - [ ] département
+- [x] Voir demandes en attente → Mendrika
+- [x] Filtrer par :
+  - [x] statut → Mendrika
+  - [x] département → Mendrika
 
 ## Traitement demande
-- [ ] Approuver demande
-- [ ] Refuser demande
-- [ ] Ajouter commentaire RH
+- [x] Approuver demande → Mandresy
+- [x] Refuser demande → Mandresy
+- [x] Ajouter commentaire RH → Mendrika
 
 ## Mise à jour du solde
 ### À l’approbation
-- [ ] Déduire jours_pris
+- [x] Déduire jours_pris → Mandresy
 
 ### Si refus / annulation après approbation
-- [ ] Recréditer solde
+- [x] Recréditer solde → Mandresy
 
 ## Consultation soldes
-- [ ] Voir solde de chaque employé
+- [x] Voir solde de chaque employé → Mendrika
 
 ---
 
-# ✅ PHASE 7 — Espace Admin
+#  PHASE 7 — Espace Admin
 
 ## CRUD employés
-- [ ] Ajouter employé
-- [ ] Modifier employé
-- [ ] Désactiver employé
+- [x] Ajouter employé → Mendrika
+- [x] Modifier employé → Mendrika
+- [x] Désactiver employé → Mendrika
 
 ## CRUD départements
-- [ ] Ajouter département
-- [ ] Modifier département
-- [ ] Supprimer département
+- [x] Ajouter département → Mandresy
+- [x] Modifier département → Mandresy
+- [x] Supprimer département → Mandresy
 
 ## CRUD types congés
-- [ ] Ajouter type
-- [ ] Modifier type
-- [ ] Supprimer type
+- [x] Ajouter type → Mandresy
+- [x] Modifier type → Mandresy
+- [x] Supprimer type → Mandresy
 
 ## Gestion soldes
-- [ ] Initialiser solde annuel
-- [ ] Ajuster solde manuellement
+- [x] Initialiser solde annuel → Mandresy
+- [x] Ajuster solde manuellement → Mandresy
 
 ## Dashboard admin
-- [ ] Absences du mois
-- [ ] Statistiques globales
+- [x] Absences du mois → Mendrika
+- [x] Statistiques globales → Mendrika
 
 ## Historique
-- [ ] Voir toutes les demandes
+- [x] Voir toutes les demandes → Mendrika
 
 ---
 
-# ✅ PHASE 8 — Logique métier critique
+#  PHASE 8 — Logique métier critique
 
 ## Calcul du solde
-Formule :
+- [x] Formule du solde → Mandresy
+
 ```php
 $nb_jours_restant = $jours_attribues - $jours_pris;
